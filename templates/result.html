@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Analysis Result</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <h2>🛡 AI Threat Modeling Platform</h2>
+
+    </div>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/analyze">Analyze</a></li>
+
+        <li><a href="/dashboard">Dashboard</a></li>
+
+       
+
+    </ul>
+
+</nav>
+
+<section class="results-page">
+
+    <div class="summary-card">
+
+        <h1>Threat Analysis Report</h1>
+
+        <p>{{ project_name }}</p>
+
+        <div class="summary-grid">
+
+            <div class="summary-box">
+
+                <h2>{{ summary.total }}</h2>
+
+                <span>Total Threats</span>
+
+            </div>
+
+            <div class="summary-box">
+
+                <h2>{{ summary.high }}</h2>
+
+                <span>High Risk</span>
+
+            </div>
+
+            <div class="summary-box">
+
+                <h2>{{ summary.medium }}</h2>
+
+                <span>Medium Risk</span>
+
+            </div>
+
+            <div class="summary-box">
+
+                <h2>{{ summary.score }}/100</h2>
+
+                <span>Security Score</span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <h2 class="threat-heading">Detected Threats</h2>
+
+    {% for threat in threats %}
+
+    <div class="threat-card">
+
+        <h3>{{ threat.threat }}</h3>
+
+        <p><strong>STRIDE:</strong> {{ threat.stride }}</p>
+
+        <p><strong>OWASP:</strong> {{ threat.owasp }}</p>
+
+        <p><strong>Risk:</strong>
+
+            <span class="{{ threat.risk|lower }}">
+
+                {{ threat.risk }}
+
+            </span>
+
+        </p>
+
+        <p><strong>Mitigation:</strong></p>
+
+        <p>{{ threat.mitigation }}</p>
+
+    </div>
+
+    {% endfor %}
+
+    <div class="download-section">
+
+        <a href="/download-report" class="download-btn">
+
+            📄 Download PDF Report
+
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+
+</html>

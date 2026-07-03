@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <h2>🛡 AI Threat Modeling Platform</h2>
+
+    </div>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/analyze">Analyze</a></li>
+
+        <li><a href="/dashboard">Dashboard</a></li>
+
+        
+
+    </ul>
+
+</nav>
+
+<section class="dashboard">
+
+    <h1>Security Dashboard</h1>
+
+    <p>
+        Overview of your latest AI threat analysis.
+    </p>
+     <div class="project-info">
+
+    <div class="info-box">
+
+        <h3>Project</h3>
+
+        <p>{{ project_name }}</p>
+
+    </div>
+
+    <div class="info-box">
+
+        <h3>Application</h3>
+
+        <p>{{ application_type }}</p>
+
+    </div>
+
+    <div class="info-box">
+
+        <h3>Technology</h3>
+
+        <p>{{ technology_stack }}</p>
+
+    </div>
+
+</div>
+
+    <div class="dashboard-cards">
+
+        <div class="dashboard-card">
+
+            <h2>{{ total }}</h2>
+
+            <span>Threats Found</span>
+
+        </div>
+
+        <div class="dashboard-card">
+
+           <h2>{{ overall }}</h2>
+
+            <span>Overall Risk</span>
+
+        </div>
+
+        <div class="dashboard-card">
+
+           <h2>1</h2>
+
+            <span>Projects Analyzed</span>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2>AI</h2>
+
+            <span>Detection Accuracy</span>
+
+        </div>
+
+    </div>
+    <section class="recent-threats">
+
+    <h2>Recent Threat Analysis</h2>
+
+    <table>
+
+        <thead>
+
+            <tr>
+
+                <th>Threat</th>
+
+                <th>Category</th>
+
+                <th>Risk</th>
+
+                <th>Status</th>
+
+            </tr>
+
+        </thead>
+
+       <tbody>
+
+{% for threat in threats %}
+
+<tr>
+
+   <td>{{ threat.threat }}</td>
+
+   <td>{{ threat.stride }}</td>
+    <td>
+
+        {% if threat.risk == "High" %}
+            <span class="high">High</span>
+
+        {% elif threat.risk == "Medium" %}
+            <span class="medium">Medium</span>
+
+        {% else %}
+            <span class="low">Low</span>
+
+        {% endif %}
+
+    </td>
+
+    <td>Detected</td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+    </table>
+
+</section>
+<section class="risk-distribution">
+
+    <h2>Risk Distribution</h2>
+
+    <div class="risk-item">
+
+        <div class="risk-header">
+
+            <span>High Risk</span>
+
+            <span>70%</span>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress high-bar"></div>
+
+        </div>
+
+    </div>
+
+    <div class="risk-item">
+
+        <div class="risk-header">
+
+            <span>Medium Risk</span>
+
+            <span>20%</span>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress medium-bar"></div>
+
+        </div>
+
+    </div>
+
+    <div class="risk-item">
+
+        <div class="risk-header">
+
+            <span>Low Risk</span>
+
+            <span>10%</span>
+
+        </div>
+
+        <div class="progress-bar">
+
+            <div class="progress low-bar"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+</section>
+
+</body>
+
+</html>

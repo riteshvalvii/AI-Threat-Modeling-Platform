@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Threat Analysis</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">
+
+        <h2>🛡 AI Threat Modeling Platform</h2>
+
+    </div>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/analyze">Analyze</a></li>
+
+        <li><a href="/dashboard">Dashboard</a></li>
+
+
+    </ul>
+
+</nav>
+
+<section class="analysis-page">
+
+    <div class="analysis-card">
+
+        <h1>AI Threat Analysis</h1>
+
+        <p class="analysis-subtitle">
+            Analyze your application using AI-powered threat modeling,
+            STRIDE methodology and OWASP security practices.
+        </p>
+
+        <form action="/analyze" method="POST">
+
+            <label>Project Name</label>
+
+            <input
+                type="text"
+                name="project_name"
+                placeholder="Example: Banking Management System"
+                required>
+
+            <label>Application Type</label>
+
+            <select name="application_type">
+
+                <option>Web Application</option>
+                <option>Mobile Application</option>
+                <option>Cloud Application</option>
+                <option>Desktop Application</option>
+                <option>IoT System</option>
+
+            </select>
+
+            <label>Technology Stack</label>
+
+            <input
+                type="text"
+                name="technology_stack"
+                placeholder="Python, Flask, MySQL">
+
+            <label>Project Description</label>
+
+            <textarea
+                name="description"
+                rows="7"
+                placeholder="Describe authentication, database, APIs, payment systems, admin panel, cloud services, etc."
+                required></textarea>
+
+            <div class="analysis-features">
+
+                <div>✅ AI Threat Detection</div>
+
+                <div>✅ STRIDE Mapping</div>
+
+                <div>✅ Risk Assessment</div>
+
+                <div>✅ PDF Report</div>
+
+            </div>
+
+            <button type="submit" class="analyze-btn">
+
+                🚀 Analyze Application
+
+            </button>
+
+        </form>
+
+    </div>
+
+</section>
+<div id="loading-screen">
+
+    <div class="loader-card">
+
+        <h2>🛡 AI Security Engine</h2>
+
+        <div class="spinner"></div>
+
+        <h3>Analyzing your application...</h3>
+
+        <p>Scanning Architecture...</p>
+        <p>Detecting Threats...</p>
+        <p>Applying STRIDE Methodology...</p>
+        <p>Calculating Risk Score...</p>
+
+        <span>Please wait...</span>
+
+    </div>
+
+</div>
+
+<script>
+
+const form = document.querySelector("form");
+const loading = document.getElementById("loading-screen");
+
+form.addEventListener("submit", function(){
+
+    loading.style.display = "flex";
+
+});
+
+</script>
+
+</body>
+
+</html>
